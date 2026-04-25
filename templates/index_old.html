@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>周末活动推荐</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>? 周末活动推荐</h1>
+            <p class="subtitle">根据你的兴趣，发现精彩的周末活动</p>
+        </header>
+
+        <main>
+            <!-- 输入表单 -->
+            <section class="form-section">
+                <h2>告诉我你的偏好</h2>
+                
+                <!-- 兴趣标签 -->
+                <div class="form-group">
+                    <label>兴趣标签（可多选）</label>
+                    <div class="tags-container">
+                        <button class="tag-btn" data-tag="运动健身">? 运动健身</button>
+                        <button class="tag-btn" data-tag="美食探店">? 美食探店</button>
+                        <button class="tag-btn" data-tag="文化艺术">? 文化艺术</button>
+                        <button class="tag-btn" data-tag="自然户外">? 自然户外</button>
+                        <button class="tag-btn" data-tag="购物逛街">?? 购物逛街</button>
+                        <button class="tag-btn" data-tag="娱乐休闲">? 娱乐休闲</button>
+                        <button class="tag-btn" data-tag="学习提升">? 学习提升</button>
+                        <button class="tag-btn" data-tag="社交聚会">? 社交聚会</button>
+                        <button class="tag-btn" data-tag="亲子活动">??????? 亲子活动</button>
+                        <button class="tag-btn" data-tag="摄影打卡">? 摄影打卡</button>
+                    </div>
+                </div>
+
+                <!-- 预算范围 -->
+                <div class="form-group">
+                    <label for="budget">预算范围</label>
+                    <select id="budget">
+                        <option value="不限">不限</option>
+                        <option value="100元以内">100元以内</option>
+                        <option value="100-300元">100-300元</option>
+                        <option value="300-500元">300-500元</option>
+                        <option value="500-1000元">500-1000元</option>
+                        <option value="1000元以上">1000元以上</option>
+                    </select>
+                </div>
+
+                <!-- 位置 -->
+                <div class="form-group">
+                    <label for="location">你所在的城市/区域</label>
+                    <input type="text" id="location" placeholder="例如：北京市朝阳区">
+                </div>
+
+                <!-- 其他偏好 -->
+                <div class="form-group">
+                    <label for="preferences">其他偏好或要求（选填）</label>
+                    <textarea id="preferences" rows="3" placeholder="例如：希望是室内活动、适合一个人、不要太累..."></textarea>
+                </div>
+
+                <!-- 提交按钮 -->
+                <button id="recommendBtn" class="submit-btn">获取推荐</button>
+            </section>
+
+            <!-- 加载状态 -->
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>正在为你精心策划...</p>
+            </div>
+
+            <!-- 推荐结果 -->
+            <section id="resultSection" class="result-section hidden">
+                <h2>为你推荐的活动</h2>
+                
+                <!-- 用户画像总结 -->
+                <div id="profileSummary" class="profile-summary"></div>
+                
+                <!-- 分类活动列表 -->
+                <div class="category-tabs">
+                    <button class="tab-btn active" data-category="solo_quiet">🧘 单人安静向</button>
+                    <button class="tab-btn" data-category="history_culture">🏛️ 历史文化深度向</button>
+                    <button class="tab-btn" data-category="light_social">👥 轻度社交友好向</button>
+                    <button class="tab-btn" data-category="low_intensity">🚶 轻体力/低强度向</button>
+                    <button class="tab-btn" data-category="skill_based">🎯 技能发挥向</button>
+                </div>
+                
+                <div id="activitiesList" class="activities-list"></div>
+            </section>
+
+            <!-- 错误提示 -->
+            <div id="error" class="error hidden"></div>
+
+            <!-- 历史记录 -->
+            <section class="history-section">
+                <h2>历史推荐 <button id="toggleHistory" class="toggle-btn">显示/隐藏</button></h2>
+                <div id="historyList" class="history-list hidden"></div>
+            </section>
+        </main>
+
+        <footer>
+            <p>? 提示：选择更多标签可以获得更精准的推荐</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

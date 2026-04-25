@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>周末活动推荐</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>周末活动推荐</h1>
+            <p class="subtitle">根据你的兴趣，发现精彩的周末活动</p>
+        </header>
+
+        <main>
+            <section class="form-section">
+                <h2>告诉我你的偏好</h2>
+                <p class="hint">💡 提示：单击选择兴趣标签，双击设置为排斥标签（红色删除线）</p>
+                
+                <!-- 基础属性 -->
+                <div class="tag-category">
+                    <h3>基础属性</h3>
+                    
+                    <div class="tag-subcategory">
+                        <h4>年龄</h4>
+                        <div class="tags-container">
+                            <button class="tag-btn" data-tag="age:12-17">12-17岁</button>
+                            <button class="tag-btn" data-tag="age:18-22">18-22岁</button>
+                            <button class="tag-btn" data-tag="age:23-28">23-28岁</button>
+                            <button class="tag-btn" data-tag="age:29-35">29-35岁</button>
+                            <button class="tag-btn" data-tag="age:36-45">36-45岁</button>
+                            <button class="tag-btn" data-tag="age:46+">46岁以上</button>
+                        </div>
+                    </div>
+                    
+                    <div class="tag-subcategory">
+                        <h4>性别</h4>
+                        <div class="tags-container">
+                            <button class="tag-btn" data-tag="gender:male">男</button>
+                            <button class="tag-btn" data-tag="gender:female">女</button>
+                            <button class="tag-btn" data-tag="gender:prefer-not-to-say">不愿透露</button>
+                        </div>
+                    </div>
+                    
+                    <div class="tag-subcategory">
+                        <h4>身体素质</h4>
+                        <div class="tags-container">
+                            <button class="tag-btn" data-tag="fitness:sedentary">久坐型，几乎不运动</button>
+                            <button class="tag-btn" data-tag="fitness:light">轻度活动：散步、慢走</button>
+                            <button class="tag-btn" data-tag="fitness:moderate">中等体能：短途徒步、骑行</button>
+                            <button class="tag-btn" data-tag="fitness:good">良好体能：爬山、长时间户外</button>
+                            <button class="tag-btn" data-tag="fitness:excellent">优秀体能：高强度运动</button>
+                        </div>
+                    </div>
+                    
+                    <div class="tag-subcategory">
+                        <h4>健康限制（可选）</h4>
+                        <div class="tags-container">
+                            <button class="tag-btn" data-tag="health:none">无限制</button>
+                            <button class="tag-btn" data-tag="health:back-neck">腰颈不适</button>
+                            <button class="tag-btn" data-tag="health:knees">膝盖不适</button>
+                            <button class="tag-btn" data-tag="health:heart">心脏一般，避免剧烈</button>
+                            <button class="tag-btn" data-tag="health:easily-fatigued">易疲劳</button>
+                            <button class="tag-btn" data-tag="health:fear-of-heights">恐高</button>
+                            <button class="tag-btn" data-tag="health:claustrophobia">密闭空间不适</button>
+                            <button class="tag-btn" data-tag="health:motion-sickness">晕车船</button>
+                        </div>
+                    </div>
+                    
+                    <div class="tag-subcategory">
+                        <h4>性格倾向</h4>
+                        <div class="tags-container">
+                            <button class="tag-btn" data-tag="personality:very-introverted">极度内向，独来独往</button>
+                            <button class="tag-btn" data-tag="personality:quiet">偏安静，小圈子舒适</button>
+                            <button class="tag-btn" data-tag="personality:neutral">中性，可社交可独处</button>
+                            <button class="tag-btn" data-tag="personality:extroverted">偏外向，喜欢互动</button>
+                            <button class="tag-btn" data-tag="personality:very-extroverted">非常外向，爱热闹</button>
+                        </div>
+                    </div>
+                    
+                    <div class="tag-subcategory">
+                        <h4>社交偏好</h4>
+                        <div class="tags-container">
+                            <button class="tag-btn" data-tag="social:solo">只单人</button>
+                            <button class="tag-btn" data-tag="social:friends-only">仅限熟人</button>
+                            <button class="tag-btn" data-tag="social:small-group">2-4人小团体</button>
+                            <button class="tag-btn" data-tag="social:medium-group">5-10人小组</button>
+                            <button class="tag-btn" data-tag="social:large-group">10人以上活动</button>
+                            <button class="tag-btn" data-tag="social:open-to-strangers">可接受陌生人局</button>
+                            <button class="tag-btn" data-tag="social:no-strangers">拒绝陌生人</button>
+                            <button class="tag-btn" data-tag="social:deep-conversation">喜欢深度交流</button>
+                            <button class="tag-btn" data-tag="social:casual-chat">喜欢轻松闲聊</button>
+                        </div>
+                    </div>
+                    
+                    <div class="tag-subcategory">
+                        <h4>时间偏好</h4>
+                        <div class="tags-container">
+                            <button class="tag-btn" data-tag="time:weekday-evening">工作日晚上</button>
+                            <button class="tag-btn" data-tag="time:weekend-day">周末白天</button>
+                            <button class="tag-btn" data-tag="time:weekend-full">周末全天</button>
+                            <button class="tag-btn" data-tag="time:holidays">节假日</button>
+                            <button class="tag-btn" data-tag="time:anytime">随时有空</button>
+                            <button class="tag-btn" data-tag="time:fragmented">时间碎片化</button>
+                        </div>
+                    </div>
+                    
+                    <div class="tag-subcategory">
+                        <h4>预算区间</h4>
+                        <div class="tags-container">
+                            <button class="tag-btn" data-tag="budget:free">0元（纯免费）</button>
+                            <button class="tag-btn" data-tag="budget:1-50">1-50元</button>
+                            <button class="tag-btn" data-tag="budget:51-150">51-150元</button>
+                            <button class="tag-btn" data-tag="budget:151-300">151-300元</button>
+                            <button class="tag-btn" data-tag="budget:301-500">301-500元</button>
+                            <button class="tag-btn" data-tag="budget:500+">500元以上</button>
+                            <button class="tag-btn" data-tag="budget:unlimited">不设上限</button>
+                        </div>
+                    </div>
+                    
+                    <div class="tag-subcategory">
+                        <h4>场景偏好</h4>
+                        <div class="tags-container">
+                            <button class="tag-btn" data-tag="scene:indoor-preferred">优先室内</button>
+                            <button class="tag-btn" data-tag="scene:outdoor-preferred">优先室外</button>
+                            <button class="tag-btn" data-tag="scene:both-ok">室内外均可</button>
+                            <button class="tag-btn" data-tag="scene:no-sun">拒绝户外暴晒</button>
+                            <button class="tag-btn" data-tag="scene:no-cold">拒绝寒冷环境</button>
+                            <button class="tag-btn" data-tag="scene:quiet-env">喜欢安静环境</button>
+                            <button class="tag-btn" data-tag="scene:atmospheric">喜欢氛围感环境</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 兴趣爱好 -->
+                <div class="tag-category">
+                    <h3>兴趣爱好（可多选）</h3>
+                    
+                    <div class="tag-subcategory">
+                        <h4>静态/安静类</h4>
+                        <div class="tags-container">
+                            <button class="tag-btn" data-tag="interest:reading">阅读</button>
+                            <button class="tag-btn" data-tag="interest:writing">写作</button>
+                            <button class="tag-btn" data-tag="interest:movie">观影/追剧</button>
+                            <button class="tag-btn" data-tag="interest:documentary">纪录片</button>
+                            <button class="tag-btn" data-tag="interest:podcast">播客/有声书</button>
+                            <button class="tag-btn" data-tag="interest:meditation">冥想/放松</button>
+                            <button class="tag-btn" data-tag="interest:puzzle">拼图/模型</button>
+                            <button class="tag-btn" data-tag="interest:journaling">手账/笔记</button>
+                            <button class="tag-btn" data-tag="interest:calligraphy">书法/练字</button>
+                        </div>
+                    </div>
+                    
+                    <div class="tag-subcategory">
+                        <h4>社交轻互动</h4>
+                        <div class="tags-container">
+                            <button class="tag-btn" data-tag="interest:script-murder">剧本杀</button>
+                            <button class="tag-btn" data-tag="interest:escape-room">密室逃脱</button>
+                            <button class="tag-btn" data-tag="interest:board-games">桌游</button>
+                            <button class="tag-btn" data-tag="interest:werewolf">狼人杀/阿瓦隆</button>
+                            <button class="tag-btn" data-tag="interest:mahjong">麻将/扑克</button>
+                            <button class="tag-btn" data-tag="interest:party">轰趴</button>
+                            <button class="tag-btn" data-tag="interest:salon">小型沙龙</button>
+                            <button class="tag-btn" data-tag="interest:book-club">读书会</button>
+                        </div>
+                    </div>
+                    
+                    <div class="tag-subcategory">
+                        <h4>户外/自然</h4>
+                        <div class="tags-container">
+                            <button class="tag-btn" data-tag="interest:city-walk">城市漫步</button>
+                            <button class="tag-btn" data-tag="interest:park">公园休闲</button>
+                            <button class="tag-btn" data-tag="interest:hiking">轻徒步</button>
+                            <button class="tag-btn" data-tag="interest:cycling">骑行</button>
+                            <button class="tag-btn" data-tag="interest:camping">露营</button>
+                            <button class="tag-btn" data-tag="interest:mountaineering">登山</button>
+                            <button class="tag-btn" data-tag="interest:fishing">钓鱼</button>
+                            <button class="tag-btn" data-tag="interest:picnic">野餐</button>
+                            <button class="tag-btn" data-tag="interest:aerial-photo">航拍/风光</button>
+                        </div>
+                    </div>
+                    
+                    <div class="tag-subcategory">
+                        <h4>运动健身</h4>
+                        <div class="tags-container">
+                            <button class="tag-btn" data-tag="interest:running">跑步</button>
+                            <button class="tag-btn" data-tag="interest:ball-sports">球类（篮球/羽毛球/乒乓球）</button>
+                            <button class="tag-btn" data-tag="interest:yoga">瑜伽/普拉提</button>
+                            <button class="tag-btn" data-tag="interest:swimming">游泳</button>
+                            <button class="tag-btn" data-tag="interest:archery">射箭</button>
+                            <button class="tag-btn" data-tag="interest:frisbee">飞盘</button>
+                            <button class="tag-btn" data-tag="interest:rock-climbing">攀岩</button>
+                            <button class="tag-btn" data-tag="interest:dance">舞蹈</button>
+                            <button class="tag-btn" data-tag="interest:gym">健身器械</button>
+                        </div>
+                    </div>
+                    
+                    <div class="tag-subcategory">
+                        <h4>艺术创作</h4>
+                        <div class="tags-container">
+                            <button class="tag-btn" data-tag="interest:painting">绘画</button>
+                            <button class="tag-btn" data-tag="interest:photography">摄影</button>
+                            <button class="tag-btn" data-tag="interest:video-editing">视频剪辑</button>
+                            <button class="tag-btn" data-tag="interest:instrument">乐器</button>
+                            <button class="tag-btn" data-tag="interest:singing">唱歌</button>
+                            <button class="tag-btn" data-tag="interest:diy">DIY手工</button>
+                            <button class="tag-btn" data-tag="interest:pottery">陶艺</button>
+                            <button class="tag-btn" data-tag="interest:aromatherapy">香薰/蜡烛</button>
+                        </div>
+                    </div>
+                    
+                    <div class="tag-subcategory">
+                        <h4>美食生活</h4>
+                        <div class="tags-container">
+                            <button class="tag-btn" data-tag="interest:food-exploration">探店</button>
+                            <button class="tag-btn" data-tag="interest:coffee-dessert">咖啡/甜品</button>
+                            <button class="tag-btn" data-tag="interest:cooking">做饭/烘焙</button>
+                            <button class="tag-btn" data-tag="interest:cocktail-tea">调酒/茶饮</button>
+                            <button class="tag-btn" data-tag="interest:night-market">夜市/小吃</button>
+                            <button class="tag-btn" data-tag="interest:food-experience">食材体验</button>
+                        </div>
+                    </div>
+                    
+                    <div class="tag-subcategory">
+                        <h4>科技/数码</h4>
+                        <div class="tags-container">
+                            <button class="tag-btn" data-tag="interest:gaming">电竞/游戏</button>
+                            <button class="tag-btn" data-tag="interest:tech-review">数码评测</button>
+                            <button class="tag-btn" data-tag="interest:model-mecha">模型/机甲</button>
+                            <button class="tag-btn" data-tag="interest:ai-tools">AI工具</button>
+                            <button class="tag-btn" data-tag="interest:programming">编程/小项目</button>
+                            <button class="tag-btn" data-tag="interest:simulator">模拟器/复古游戏</button>
+                        </div>
+                    </div>
+                    
+                    <div class="tag-subcategory">
+                        <h4>知识提升</h4>
+                        <div class="tags-container">
+                            <button class="tag-btn" data-tag="interest:lecture">讲座</button>
+                            <button class="tag-btn" data-tag="interest:exhibition">展览</button>
+                            <button class="tag-btn" data-tag="interest:museum">博物馆</button>
+                            <button class="tag-btn" data-tag="interest:course">课程体验</button>
+                            <button class="tag-btn" data-tag="interest:language-learning">语言学习</button>
+                            <button class="tag-btn" data-tag="interest:science-popularization">科普活动</button>
+                        </div>
+                    </div>
+                    
+                    <div class="tag-subcategory">
+                        <h4>治愈/放松</h4>
+                        <div class="tags-container">
+                            <button class="tag-btn" data-tag="interest:pet-cafe">撸宠/猫咖</button>
+                            <button class="tag-btn" data-tag="interest:botanical-garden">植物园/动物园</button>
+                            <button class="tag-btn" data-tag="interest:hot-spring">温泉/洗浴</button>
+                            <button class="tag-btn" data-tag="interest:massage-spa">按摩/SPA</button>
+                            <button class="tag-btn" data-tag="interest:art-exhibition">看展/美学</button>
+                            <button class="tag-btn" data-tag="interest:city-exploration">城市探店</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 位置 -->
+                <div class="form-group">
+                    <label for="location">你所在的城市/区域 <span class="required">*</span></label>
+                    <input type="text" id="location" placeholder="例如：北京市朝阳区" required>
+                </div>
+
+                <!-- 其他偏好 -->
+                <div class="form-group">
+                    <label for="preferences">其他偏好或要求（选填）</label>
+                    <textarea id="preferences" rows="3" placeholder="例如：希望是室内活动、适合一个人、不要太累..."></textarea>
+                </div>
+
+                <!-- 提交按钮 -->
+                <button id="recommendBtn" class="submit-btn">获取推荐</button>
+            </section>
+
+            <!-- 加载状态 -->
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>正在为你精心策划...</p>
+            </div>
+
+            <!-- 推荐结果 -->
+            <section id="resultSection" class="result-section hidden">
+                <h2>为你推荐的活动</h2>
+                
+                <!-- 用户画像总结 -->
+                <div id="profileSummary" class="profile-summary"></div>
+                
+                <!-- 分类活动列表 -->
+                <div class="category-tabs">
+                    <button class="tab-btn active" data-category="solo_quiet">单人安静向</button>
+                    <button class="tab-btn" data-category="history_culture">历史文化深度向</button>
+                    <button class="tab-btn" data-category="light_social">轻度社交友好向</button>
+                    <button class="tab-btn" data-category="low_intensity">轻体力/低强度向</button>
+                    <button class="tab-btn" data-category="skill_based">技能发挥向</button>
+                </div>
+                
+                <div id="activitiesList" class="activities-list"></div>
+            </section>
+
+            <!-- 错误提示 -->
+            <div id="error" class="error hidden"></div>
+
+            <!-- 历史记录 -->
+            <section class="history-section">
+                <h2>历史推荐 <button id="toggleHistory" class="toggle-btn">显示/隐藏</button></h2>
+                <div id="historyList" class="history-list hidden"></div>
+            </section>
+        </main>
+
+        <footer>
+            <p>提示：选择更多标签可以获得更精准的推荐</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
